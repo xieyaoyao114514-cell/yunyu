@@ -1,0 +1,21 @@
+{
+  "name": "yunyu-netdisk",
+  "version": "1.5.0",
+  "private": true,
+  "description": "云屿 · 可直接部署在 Ubuntu 上的轻量私人网盘，含文件管理、时间线相册与公开分享",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test --test-concurrency=1 test/unit.test.js test/api.test.js",
+    "admin": "node bin/netdisk-admin.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "exifr": "^7.1.3",
+    "express": "^4.21.2",
+    "mime-types": "^2.1.35",
+    "sharp": "^0.34.2"
+  }
+}

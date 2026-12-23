@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8fcff">
+  <title>云屿 · 我的私人网盘</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- 登录 -->
+  <section id="auth-view" class="auth-view hidden" aria-labelledby="auth-title">
+    <div class="auth-art" aria-hidden="true">
+      <div class="auth-art-inner">
+        <div class="auth-brand">
+          <span class="brand-mark"><svg class="icon"><use href="/icons.svg#i-logo"></use></svg></span>
+          <span>云屿</span>
+        </div>
+        <p class="auth-eyebrow">YOUR PRIVATE CLOUD</p>
+        <h1>把每一段时光，<br>安放得井井有条。</h1>
+        <p class="auth-copy">照片按时间自动归位，文件随手可取。只属于你的私人云空间。</p>
+        <ul class="feature-list">
+          <li><span class="feature-dot"></span>照片与视频，自动按时间线整理</li>
+          <li><span class="feature-dot"></span>网页上传、在线播放、随处取用</li>
+          <li><span class="feature-dot"></span>数据留在自己的服务器上</li>
+        </ul>
+        <div class="auth-collage" aria-hidden="true">
+          <div class="collage-card c1"><span class="collage-sun"></span><span class="collage-hill"></span></div>
+          <div class="collage-card c2"><span class="collage-line"></span><span class="collage-line short"></span></div>
+          <div class="collage-card c3"><svg class="icon"><use href="/icons.svg#i-photos"></use></svg></div>
+        </div>
+      </div>
+    </div>
+    <div class="auth-panel">
+      <div class="auth-mobile-brand">
+        <span class="brand-mark"><svg class="icon"><use href="/icons.svg#i-logo"></use></svg></span>
+        <span>云屿</span>
+      </div>
+      <form id="auth-form" class="auth-card" autocomplete="off">
+        <span class="auth-card-icon"><svg class="icon"><use href="/icons.svg#i-lock"></use></svg></span>
+        <h2 id="auth-title">欢迎回来</h2>
+        <p id="auth-sub" class="auth-sub">输入访问密码，进入你的私人空间</p>
+        <div id="auth-setup-note" class="setup-note hidden">
+          还没有设置访问密码。请在服务器上运行：
+          <code>sudo -u netdisk env NETDISK_CONFIG=/etc/netdisk/config.json /usr/bin/node /opt/netdisk/bin/netdisk-admin.js set-password</code>
+          设置后刷新本页即可登录。
+        </div>
+        <div id="auth-fields">
+          <label class="field-label" for="auth-password">访问密码</label>
+          <input class="input" type="password" id="auth-password" name="password" placeholder="请输入密码" maxlength="128" autocomplete="current-password" required>
+        </div>
+        <div id="auth-err" class="form-error hidden" role="alert"></div>
+        <button type="submit" id="auth-submit" class="btn primary big block">
+          <span id="auth-submit-label">进入网盘</span>
+          <svg class="icon"><use href="/icons.svg#i-chevron-right"></use></svg>
+        </button>
+        <p class="auth-foot"><svg class="icon"><use href="/icons.svg#i-shield"></use></svg> 服务部署在你自己的服务器上</p>
+      </form>
+      <p class="auth-http-note">当前通过 HTTP 访问，请勿在公共 Wi-Fi 等不可信网络输入重要密码。</p>
+    </div>
+  </section>
+
+  <!-- 主界面 -->
+  <div id="main-view" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark"><svg class="icon"><use href="/icons.svg#i-logo"></use></svg></span>
+        <span>云屿</span>
+        <span class="brand-badge">私人云</span>
+      </div>
+      <p class="nav-caption">我的空间</p>
+      <nav class="side-nav" aria-label="主导航">
+        <button class="nav-btn active" data-tab="files" type="button">
+          <svg class="icon"><use href="/icons.svg#i-files"></use></svg><span class="nav-label">所有文件</span>
+        </button>
+        <button class="nav-btn" data-tab="all" type="button">
+          <svg class="icon"><use href="/icons.svg#i-photos"></use></svg><span class="nav-label">全部</span>
+        </button>
+        <button class="nav-btn" data-tab="photos" type="button">
+          <svg class="icon"><use href="/icons.svg#i-photos"></use></svg><span class="nav-label">照片</span>
+        </button>
+        <button class="nav-btn" data-tab="videos" type="button">
+          <svg class="icon"><use href="/icons.svg#i-video"></use></svg><span class="nav-label">视频</span>
+        </button>
+        <button class="nav-btn" data-tab="shares" type="button">
+          <svg class="icon"><use href="/icons.svg#i-share"></use></svg><span class="nav-label">分享</span>
+        </button>
+        <button class="nav-btn" data-tab="trash" type="button">
+          <svg class="icon"><use href="/icons.svg#i-trash"></use></svg><span class="nav-label">回收站</span>
+        </button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="storage-card">
+          <div class="storage-head">
+            <span>存储空间</span>
+            <span id="storage-percent" class="storage-percent"></span>
+          </div>
+          <div class="storage-bar"><div id="storage-fill" class="storage-fill"></div></div>
+          <p id="storage-text" class="storage-text">正在读取存储信息…</p>
+        </div>
+        <div class="sidebar-account">
+          <div class="account-id">
+            <span class="avatar">私</span>
+            <span><strong>我的空间</strong><span>私人网盘</span></span>
+          </div>
+          <div class="account-buttons">
+            <button id="change-pwd-btn" class="icon-btn" type="button" title="修改密码" aria-label="修改密码">
+              <svg class="icon"><use href="/icons.svg#i-key"></use></svg>
+            </button>
+            <button id="logout-btn" class="icon-btn" type="button" title="退出登录" aria-label="退出登录">
+              <svg class="icon"><use href="/icons.svg#i-logout"></use></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="mobile-header">
+        <div class="brand">
+          <span class="brand-mark"><svg class="icon"><use href="/icons.svg#i-logo"></use></svg></span>
+          <span>云屿</span>
+        </div>
+        <div class="mobile-header-actions">
+          <button id="mobile-change-pwd" class="icon-btn" type="button" aria-label="修改密码" title="修改密码">
+            <svg class="icon"><use href="/icons.svg#i-key"></use></svg>
+          </button>
+          <button id="mobile-logout" class="icon-btn" type="button" aria-label="退出登录" title="退出登录">
+            <svg class="icon"><use href="/icons.svg#i-logout"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content">
+        <!-- 所有文件 -->
+        <section id="files-view" class="view" aria-labelledby="files-title">
+          <header class="view-head">
+            <div>
+              <p class="view-kicker">你的空间</p>
+              <h1 id="files-title">所有文件</h1>
+              <p id="files-sub" class="view-sub">正在整理文件…</p>
+            </div>
+            <div class="view-actions">
+              <button id="btn-select" class="btn ghost" type="button">
+                <svg class="icon"><use href="/icons.svg#i-check-circle"></use></svg><span id="btn-select-label">选择</span>
+              </button>
+              <button id="btn-folder-upload" class="btn ghost" type="button">
+                <svg class="icon"><use href="/icons.svg#i-folder-plus"></use></svg><span>上传文件夹</span>
+              </button>
+              <button id="btn-newfolder" class="btn ghost" type="button">
+                <svg class="icon"><use href="/icons.svg#i-plus"></use></svg><span>新建文件夹</span>
+              </button>
+              <button id="btn-upload" class="btn primary" type="button">
+                <svg class="icon"><use href="/icons.svg#i-upload"></use></svg><span>上传文件</span>
+              </button>
+            </div>
+          </header>
+          <div class="panel files-panel">
+            <div class="file-toolbar">
+              <nav id="breadcrumb" class="breadcrumb" aria-label="当前位置"></nav>
+              <button id="btn-refresh" class="icon-btn" type="button" title="刷新当前文件夹" aria-label="刷新当前文件夹">
+                <svg class="icon"><use href="/icons.svg#i-refresh"></use></svg>
+              </button>
+            </div>
+            <div id="batch-bar" class="batch-bar hidden">
+              <span id="batch-count" class="batch-count">已选 0 项</span>
+              <button id="batch-move" class="btn small ghost" type="button">移动到…</button>
+              <button id="batch-delete" class="btn small danger-ghost" type="button">删除</button>
+              <button id="batch-cancel" class="btn small ghost" type="button">取消</button>
+            </div>
+            <div id="files-grid" class="file-grid"></div>
+            <div id="files-empty" class="empty-state hidden">
+              <div class="empty-art"><svg class="icon"><use href="/icons.svg#i-folder"></use></svg></div>
+              <h2>这里还很安静</h2>
+              <p>上传第一张照片，或新建一个文件夹，开始整理你的空间。</p>
+              <div class="empty-actions">
+                <button id="empty-upload" class="btn primary" type="button"><svg class="icon"><use href="/icons.svg#i-upload"></use></svg>上传文件</button>
+                <button id="empty-folder" class="btn ghost" type="button"><svg class="icon"><use href="/icons.svg#i-folder-plus"></use></svg>新建文件夹</button>
+              </div>
+            </div>
+            <div id="drop-overlay" class="drop-overlay hidden" aria-hidden="true">
+              <div class="drop-art"><svg class="icon"><use href="/icons.svg#i-upload"></use></svg></div>
+              <strong>松开即可上传</strong>
+              <span>文件将保存到当前文件夹</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 全部（照片 + 视频，按时间混合） -->
+        <section id="all-view" class="view hidden" aria-labelledby="all-title">
+          <header class="view-head">
+            <div>
+              <p class="view-kicker">全部时光</p>
+              <h1 id="all-title">全部</h1>
+              <p id="all-sub" class="view-sub">照片和视频按拍摄时间放在一起</p>
+            </div>
+            <div class="view-actions">
+              <span id="all-status" class="timeline-status" aria-live="polite"></span>
+              <button id="all-rescan" class="btn ghost" type="button">
+                <svg class="icon"><use href="/icons.svg#i-refresh"></use></svg><span>重新扫描</span>
+              </button>
+            </div>
+          </header>
+          <div id="all-groups" class="timeline"></div>
+          <div class="timeline-scrubber hidden" id="all-scrubber" role="slider" aria-label="全部时间线进度条"
+               aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+            <div class="ts-rail" aria-hidden="true"><div class="ts-fill"></div><div class="ts-thumb"></div></div>
+            <div class="ts-bubble" aria-hidden="true"></div>
+            <span class="ts-cap ts-newest" aria-hidden="true">最新</span>
+            <span class="ts-cap ts-oldest" aria-hidden="true">最早</span>
+          </div>
+        </section>
+
+        <!-- 照片 -->
+        <section id="photos-view" class="view hidden" aria-labelledby="photos-title">
+          <header class="view-head">
+            <div>
+              <p class="view-kicker">时光相册</p>
+              <h1 id="photos-title">照片</h1>
+              <p id="photos-sub" class="view-sub">按拍摄时间自动整理</p>
+            </div>
+            <div class="view-actions">
+              <span id="photos-status" class="timeline-status" aria-live="polite"></span>
+              <button id="photos-rescan" class="btn ghost" type="button">
+                <svg class="icon"><use href="/icons.svg#i-refresh"></use></svg><span>重新扫描</span>
+              </button>
+            </div>
+          </header>
+          <div id="photos-groups" class="timeline"></div>
+          <div class="timeline-scrubber hidden" id="photos-scrubber" role="slider" aria-label="照片时间线进度条"
+               aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+            <div class="ts-rail" aria-hidden="true"><div class="ts-fill"></div><div class="ts-thumb"></div></div>
+            <div class="ts-bubble" aria-hidden="true"></div>
+            <span class="ts-cap ts-newest" aria-hidden="true">最新</span>
+            <span class="ts-cap ts-oldest" aria-hidden="true">最早</span>
+          </div>
+        </section>
+
+        <!-- 视频 -->
+        <section id="videos-view" class="view hidden" aria-labelledby="videos-title">
+          <header class="view-head">
+            <div>
+              <p class="view-kicker">动态回忆</p>
+              <h1 id="videos-title">视频</h1>
+              <p id="videos-sub" class="view-sub">按拍摄时间自动整理</p>
+            </div>
+            <div class="view-actions">
+              <span id="videos-status" class="timeline-status" aria-live="polite"></span>
+              <button id="videos-rescan" class="btn ghost" type="button">
+                <svg class="icon"><use href="/icons.svg#i-refresh"></use></svg><span>重新扫描</span>
+              </button>
+            </div>
+          </header>
+          <div id="videos-groups" class="timeline"></div>
+          <div class="timeline-scrubber hidden" id="videos-scrubber" role="slider" aria-label="视频时间线进度条"
+               aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+            <div class="ts-rail" aria-hidden="true"><div class="ts-fill"></div><div class="ts-thumb"></div></div>
+            <div class="ts-bubble" aria-hidden="true"></div>
+            <span class="ts-cap ts-newest" aria-hidden="true">最新</span>
+            <span class="ts-cap ts-oldest" aria-hidden="true">最早</span>
+          </div>
+        </section>
+
+        <!-- 分享 -->
+        <section id="shares-view" class="view hidden" aria-labelledby="shares-title">
+          <header class="view-head">
+            <div>
+              <p class="view-kicker">分享与协作</p>
+              <h1 id="shares-title">分享</h1>
+              <p class="view-sub">把文件或文件夹通过链接分享给他人。链接可以设置有效期和访问密码，也可以随时撤回。</p>
+            </div>
+          </header>
+          <div id="shares-list" class="share-list"></div>
+          <div id="shares-empty" class="empty-state hidden">
+            <div class="empty-art"><svg class="icon"><use href="/icons.svg#i-share"></use></svg></div>
+            <h2>还没有分享链接</h2>
+            <p>到「所有文件」里打开文件或文件夹的菜单，选择「分享」即可生成链接。</p>
+            <div class="empty-actions">
+              <button id="shares-go-files" class="btn primary" type="button">去选择文件</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 回收站 -->
+        <section id="trash-view" class="view hidden" aria-labelledby="trash-title">
+          <header class="view-head">
+            <div>
+              <p class="view-kicker">安全删除</p>
+              <h1 id="trash-title">回收站</h1>
+              <p class="view-sub">删除的文件会先来到这里，可以恢复或彻底删除。</p>
+            </div>
+            <div class="view-actions">
+              <button id="trash-empty-btn" class="btn danger-ghost hidden" type="button">
+                <svg class="icon"><use href="/icons.svg#i-trash"></use></svg><span>清空回收站</span>
+              </button>
+            </div>
+          </header>
+          <div id="trash-list" class="trash-list"></div>
+          <div id="trash-empty-state" class="empty-state hidden">
+            <div class="empty-art"><svg class="icon"><use href="/icons.svg#i-trash"></use></svg></div>
+            <h2>回收站是空的</h2>
+            <p>暂时不需要的文件可以移到回收站，之后仍有机会找回。</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <nav class="bottom-nav" aria-label="底部导航">
+      <button class="nav-btn active" data-tab="files" type="button">
+        <svg class="icon"><use href="/icons.svg#i-files"></use></svg><span>文件</span>
+      </button>
+      <button class="nav-btn" data-tab="all" type="button">
+        <svg class="icon"><use href="/icons.svg#i-photos"></use></svg><span>全部</span>
+      </button>
+      <button class="nav-btn" data-tab="photos" type="button">
+        <svg class="icon"><use href="/icons.svg#i-photos"></use></svg><span>照片</span>
+      </button>
+      <button class="nav-btn" data-tab="videos" type="button">
+        <svg class="icon"><use href="/icons.svg#i-video"></use></svg><span>视频</span>
+      </button>
+      <button class="nav-btn" data-tab="shares" type="button">
+        <svg class="icon"><use href="/icons.svg#i-share"></use></svg><span>分享</span>
+      </button>
+      <button class="nav-btn" data-tab="trash" type="button">
+        <svg class="icon"><use href="/icons.svg#i-trash"></use></svg><span>回收站</span>
+      </button>
+    </nav>
+
+    <input type="file" id="file-input" multiple hidden>
+    <input type="file" id="folder-input" webkitdirectory directory multiple hidden>
+  </div>
+
+  <!-- 查看器 -->
+  <div id="viewer" class="viewer hidden" role="dialog" aria-modal="true" aria-label="媒体查看器">
+    <header class="viewer-top">
+      <button id="viewer-close" class="viewer-icon-btn" type="button" aria-label="关闭查看器" title="关闭 (Esc)">
+        <svg class="icon"><use href="/icons.svg#i-close"></use></svg>
+      </button>
+      <div class="viewer-title">
+        <div id="viewer-name" class="viewer-name"></div>
+        <div id="viewer-meta" class="viewer-meta"></div>
+      </div>
+      <div class="viewer-actions">
+        <button id="viewer-share" class="viewer-icon-btn" type="button" aria-label="分享当前文件" title="分享">
+          <svg class="icon"><use href="/icons.svg#i-share"></use></svg>
+        </button>
+        <button id="viewer-download" class="viewer-icon-btn" type="button" aria-label="下载当前文件" title="下载原文件">
+          <svg class="icon"><use href="/icons.svg#i-download"></use></svg>
+        </button>
+      </div>
+    </header>
+    <div id="viewer-stage" class="viewer-stage"></div>
+    <button id="viewer-prev" class="viewer-nav prev hidden" type="button" aria-label="上一项">
+      <svg class="icon"><use href="/icons.svg#i-chevron-left"></use></svg>
+    </button>
+    <button id="viewer-next" class="viewer-nav next hidden" type="button" aria-label="下一项">
+      <svg class="icon"><use href="/icons.svg#i-chevron-right"></use></svg>
+    </button>
+    <div id="viewer-hint" class="viewer-hint">← → 切换 · Esc 关闭</div>
+  </div>
+
+  <!-- 上传面板 -->
+  <div id="upload-panel" class="upload-panel hidden" aria-label="传输列表">
+    <div class="upload-head">
+      <div class="upload-title">
+        <svg class="icon"><use href="/icons.svg#i-upload"></use></svg>
+        <span>传输列表</span>
+        <span id="upload-count" class="upload-count"></span>
+      </div>
+      <button id="upload-close" class="icon-btn" type="button" aria-label="收起传输列表" title="收起（上传会继续）">
+        <svg class="icon"><use href="/icons.svg#i-close"></use></svg>
+      </button>
+    </div>
+    <div id="upload-list" class="upload-list"></div>
+  </div>
+
+  <div id="modal-root" class="modal-root hidden" role="presentation"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

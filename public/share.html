@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8fcff">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>文件分享 · 云屿</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/share.css">
+</head>
+<body class="share-body">
+<div class="share-shell">
+  <header class="share-header">
+    <a class="brand share-brand" href="/" aria-label="云屿首页">
+      <span class="brand-mark"><svg class="icon"><use href="/icons.svg#i-logo"></use></svg></span>
+      <span>云屿</span>
+    </a>
+    <div class="share-header-actions">
+      <button id="share-copy-btn" class="btn ghost small hidden" type="button">
+        <svg class="icon"><use href="/icons.svg#i-link"></use></svg><span>复制分享链接</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="share-main">
+    <div id="share-loading" class="share-state">
+      <span class="state-art"><svg class="icon spin"><use href="/icons.svg#i-spinner"></use></svg></span>
+      <h1>正在打开分享…</h1>
+      <p>马上就好</p>
+    </div>
+
+    <section id="share-error" class="share-state hidden" aria-live="polite">
+      <span class="state-art warm"><svg class="icon"><use href="/icons.svg#i-link"></use></svg></span>
+      <p class="share-kicker">SHARE UNAVAILABLE</p>
+      <h1 id="share-error-title">分享不可用</h1>
+      <p id="share-error-text">这个分享可能已被撤回，或者链接有误。</p>
+    </section>
+
+    <section id="share-locked" class="share-state share-lock hidden">
+      <span class="state-art"><svg class="icon"><use href="/icons.svg#i-lock"></use></svg></span>
+      <p class="share-kicker">私密分享</p>
+      <h1>此分享受密码保护</h1>
+      <p id="share-locked-name" class="share-lock-desc">请输入分享者提供的访问密码</p>
+      <form id="share-unlock-form" class="share-unlock-form" autocomplete="off">
+        <label class="field-label" for="share-password">访问密码</label>
+        <input class="input" type="password" id="share-password" placeholder="请输入访问密码" maxlength="128" autocomplete="off" required>
+        <div id="share-unlock-error" class="form-error hidden" role="alert"></div>
+        <button type="submit" id="share-unlock-btn" class="btn primary big block">解锁查看</button>
+      </form>
+    </section>
+
+    <section id="share-content" class="hidden">
+      <div class="share-titlebar">
+        <div class="share-title-main">
+          <span id="share-type-icon" class="share-title-icon"></span>
+          <div class="share-title-text">
+            <p id="share-kind-label" class="share-kicker">共享文件</p>
+            <h1 id="share-title-text"></h1>
+            <p id="share-meta-text" class="share-desc"></p>
+          </div>
+        </div>
+        <div id="share-primary-actions" class="share-title-actions"></div>
+      </div>
+
+      <div id="share-file-body" class="share-file-body hidden"></div>
+
+      <div id="share-folder-body" class="hidden">
+        <div class="share-folder-bar">
+          <nav id="share-breadcrumb" class="breadcrumb" aria-label="分享内位置"></nav>
+          <span id="share-folder-count" class="share-folder-count"></span>
+        </div>
+        <div id="share-grid" class="share-grid"></div>
+        <div id="share-folder-empty" class="share-state hidden">
+          <span class="state-art"><svg class="icon"><use href="/icons.svg#i-folder"></use></svg></span>
+          <h1>这里没有文件</h1>
+          <p>分享者还没有在这个文件夹里放入内容。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="share-footer">
+    <span>由 <strong>云屿</strong> 私人网盘分享</span>
+    <span class="share-footer-dot">·</span>
+    <span>请勿转发给不信任的人</span>
+  </footer>
+</div>
+
+<div id="share-viewer" class="viewer hidden" role="dialog" aria-modal="true" aria-label="媒体查看器">
+  <header class="viewer-top">
+    <button id="sv-close" class="viewer-icon-btn" type="button" aria-label="关闭查看器" title="关闭">
+      <svg class="icon"><use href="/icons.svg#i-close"></use></svg>
+    </button>
+    <div class="viewer-title">
+      <div id="sv-name" class="viewer-name"></div>
+      <div id="sv-meta" class="viewer-meta"></div>
+    </div>
+    <div class="viewer-actions">
+      <button id="sv-download" class="viewer-icon-btn" type="button" aria-label="下载当前文件" title="下载原文件">
+        <svg class="icon"><use href="/icons.svg#i-download"></use></svg>
+      </button>
+    </div>
+  </header>
+  <div id="sv-stage" class="viewer-stage"></div>
+  <button id="sv-prev" class="viewer-nav prev hidden" type="button" aria-label="上一项">
+    <svg class="icon"><use href="/icons.svg#i-chevron-left"></use></svg>
+  </button>
+  <button id="sv-next" class="viewer-nav next hidden" type="button" aria-label="下一项">
+    <svg class="icon"><use href="/icons.svg#i-chevron-right"></use></svg>
+  </button>
+  <div class="viewer-hint">← → 切换 · Esc 关闭</div>
+</div>
+
+<div id="toast-root" class="toast-root" aria-live="polite"></div>
+<script src="/share.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-logo" viewBox="0 0 24 24">
+    <path style="fill:currentColor;stroke:none" d="M 12.00 3.80 Q 14.55 2.49 16.10 4.90 Q 18.97 5.03 19.10 7.90 Q 21.51 9.45 20.20 12.00 Q 21.51 14.55 19.10 16.10 Q 18.97 18.97 16.10 19.10 Q 14.55 21.51 12.00 20.20 Q 9.45 21.51 7.90 19.10 Q 5.03 18.97 4.90 16.10 Q 2.49 14.55 3.80 12.00 Q 2.49 9.45 4.90 7.90 Q 5.03 5.03 7.90 4.90 Q 9.45 2.49 12.00 3.80 Z"/>
+    <path style="fill:none;stroke:#F5A9B8;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round" d="M12.00 11.50 L12.20 11.39 L12.48 11.37 L12.77 11.47 L13.04 11.71 L13.22 12.06 L13.27 12.49 L13.16 12.96 L12.87 13.41 L12.41 13.75 L11.82 13.93 L11.16 13.91 L10.50 13.65 L9.93 13.15 L9.53 12.46 L9.36 11.63 L9.49 10.75 L9.91 9.91 L10.62 9.23 L11.55 8.79 L12.62 8.68 L13.72 8.92 L14.71 9.53 L15.49 10.46 L15.94 11.63 L15.99 12.94 L15.61 14.24 L14.81 15.38 L13.64 16.23 L12.22 16.67 L10.68 16.64 L9.19 16.10 L7.92 15.08 L7.02 13.67 L6.60 12.00"/>
+  </symbol>
+  <symbol id="i-files" viewBox="0 0 24 24">
+    <path d="M3.5 7.5a2 2 0 0 1 2-2h4l1.8 2h7.2a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5Z"/>
+  </symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24">
+    <path d="M3.5 7.5a2 2 0 0 1 2-2h4l1.8 2h7.2a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5Z"/>
+  </symbol>
+  <symbol id="i-folder-plus" viewBox="0 0 24 24">
+    <path d="M3.5 7.5a2 2 0 0 1 2-2h4l1.8 2h7.2a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V7.5Z"/>
+    <path d="M12 11v5M9.5 13.5h5"/>
+  </symbol>
+  <symbol id="i-photos" viewBox="0 0 24 24">
+    <rect x="3.5" y="4.5" width="17" height="15" rx="3"/>
+    <circle cx="8.5" cy="9.5" r="1.5"/>
+    <path d="m4.5 16.5 4.6-4.2 3.3 3 2.7-2.4 4.4 4.1"/>
+  </symbol>
+  <symbol id="i-video" viewBox="0 0 24 24">
+    <rect x="3" y="5.5" width="13.5" height="13" rx="3"/>
+    <path d="m16.5 10.2 4.5-2.5v8.6l-4.5-2.5"/>
+  </symbol>
+  <symbol id="i-share" viewBox="0 0 24 24">
+    <circle cx="18" cy="5" r="2.5"/>
+    <circle cx="6" cy="12" r="2.5"/>
+    <circle cx="18" cy="19" r="2.5"/>
+    <path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/>
+  </symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24">
+    <path d="M4 7h16M9 7V4.8h6V7M6.5 7l.9 12.2a2 2 0 0 0 2 1.8h5.2a2 2 0 0 0 2-1.8L18 7M10 11v5M14 11v5"/>
+  </symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24">
+    <path d="M12 16V4M7.5 8.5 12 4l4.5 4.5M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16"/>
+  </symbol>
+  <symbol id="i-download" viewBox="0 0 24 24">
+    <path d="M12 4v12M7.5 11.5 12 16l4.5-4.5M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16"/>
+  </symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24">
+    <path d="M20 12a8 8 0 0 1-13.4 5.9M4 12a8 8 0 0 1 13.4-5.9M17 3.5v4h-4M7 20.5v-4h4"/>
+  </symbol>
+  <symbol id="i-more" viewBox="0 0 24 24">
+    <circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/>
+    <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/>
+    <circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24">
+    <rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/>
+    <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2.5"/>
+  </symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24">
+    <path d="M10 4.5H5.5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2H10M15 8l4 4-4 4M19 12H9"/>
+  </symbol>
+  <symbol id="i-key" viewBox="0 0 24 24">
+    <circle cx="8" cy="15.5" r="3.5"/>
+    <path d="m10.6 13 8-8M16 7.5l2 2M13.5 10l2 2"/>
+  </symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24">
+    <rect x="9" y="9" width="11" height="11" rx="2"/>
+    <path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/>
+  </symbol>
+  <symbol id="i-external" viewBox="0 0 24 24">
+    <path d="M14 4h6v6M20 4l-9 9M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/>
+  </symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-warning" viewBox="0 0 24 24">
+    <path d="M12 3.8 2.9 19.5h18.2L12 3.8Z"/>
+    <path d="M12 9v4.5M12 16.7h.01"/>
+  </symbol>
+  <symbol id="i-info" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9"/>
+    <path d="M12 11v5M12 7.7h.01"/>
+  </symbol>
+  <symbol id="i-play" viewBox="0 0 24 24">
+    <path d="M7.5 5.5v13l11-6.5-11-6.5Z" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="i-file" viewBox="0 0 24 24">
+    <path d="M6.5 3.5h7l5 5V20a1 1 0 0 1-1 1H6.5a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/>
+    <path d="M13.5 3.5v5h5"/>
+  </symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9"/>
+    <path d="M12 7v5l3.2 2"/>
+  </symbol>
+  <symbol id="i-spinner" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24">
+    <path d="M12 3.5 20 6.5v5.3c0 4.5-3.2 7.3-8 8.7-4.8-1.4-8-4.2-8-8.7V6.5l8-3Z"/>
+    <path d="m8.5 12.2 2.4 2.4 4.6-4.8"/>
+  </symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24">
+    <path d="M4 13.5 6.3 5.8A2 2 0 0 1 8.2 4.5h7.6a2 2 0 0 1 1.9 1.3L20 13.5v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-4Z"/>
+    <path d="M4 13.5h4.5l1.5 2h4l1.5-2H20"/>
+  </symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9"/>
+    <path d="m8 12.2 2.7 2.7 5.3-5.5"/>
+  </symbol>
+  <symbol id="i-alert-circle" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9"/>
+    <path d="M12 7.5v5.3M12 16.2h.01"/>
+  </symbol>
+  <symbol id="i-hard-drive" viewBox="0 0 24 24">
+    <rect x="3.5" y="5" width="17" height="14" rx="3"/>
+    <path d="M6.5 12h11M7 15.5h.01M10.5 15.5h.01"/>
+  </symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24">
+    <path d="M4 20h4L19 9l-4-4L4 16v4Z"/>
+    <path d="m13.5 6.5 4 4"/>
+  </symbol>
+  <symbol id="i-link" viewBox="0 0 24 24">
+    <path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1"/>
+    <path d="M14 11a5 5 0 0 0-7.1 0l-2 2A5 5 0 0 0 12 20.1l1.1-1.1"/>
+  </symbol>
+</svg>

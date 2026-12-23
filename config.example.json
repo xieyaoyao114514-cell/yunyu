@@ -1,0 +1,11 @@
+{
+  "host": "0.0.0.0",
+  "port": 8080,
+  "storageRoot": "/var/lib/netdisk/storage",
+  "dataDir": "/var/lib/netdisk/data",
+  "tokenDays": 30,
+  "shareTokenDays": 7,
+  "reservedSpaceMB": 256,
+  "videoCacheMaxMB": 4096,
+  "mediaTimezone": "Asia/Shanghai"
+}

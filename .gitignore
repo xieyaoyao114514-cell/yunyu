@@ -1,0 +1,8 @@
+node_modules/
+storage/
+data/
+config.json
+*.log
+.DS_Store
+.tmp-e2e/
+test/.tmp/

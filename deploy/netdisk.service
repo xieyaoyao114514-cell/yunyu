@@ -1,0 +1,38 @@
+[Unit]
+Description=Yunyu NetDisk - private cloud drive
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# 默认由 deploy/install.sh 生成实际单元；这里是同款参考配置。
+User=netdisk
+Group=netdisk
+WorkingDirectory=/opt/netdisk
+Environment=NODE_ENV=production
+Environment="NETDISK_CONFIG=/etc/netdisk/config.json"
+ExecStart="/usr/bin/node" "/opt/netdisk/server.js"
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=20
+KillSignal=SIGTERM
+ProtectHome=true
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=-/var/lib/netdisk/data -/var/lib/netdisk/storage
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+LockPersonality=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+SystemCallArchitectures=native
+LimitNOFILE=65536
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
